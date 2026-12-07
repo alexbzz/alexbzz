@@ -14,10 +14,37 @@ Je construis des labs d'attaque & détection, des infras sécurisées et des app
 
 | Projet | Ce que c'est | Stack | Liens |
 |---|---|---|---|
+| **Homelab Proxmox** | Mon serveur perso : 10 machines (LXC + VM), firewall pfSense avec DMZ, SIEM Wazuh, Active Directory, VPN, DNS filtrant, reverse proxy et monitoring | Proxmox VE · pfSense · Wazuh · Windows Server | [Détails ⬇️](#️-homelab-proxmox) |
 | **DVWA Attack & Detection** | Lab offensif/défensif : DVWA en DMZ derrière pfSense, attaques depuis Kali (SQLi Low/Medium/High, brute force Hydra, XSS, command injection), détection par règles Suricata custom et corrélation dans Wazuh | pfSense · Suricata · Wazuh · Kali · DVWA | [Code](https://github.com/alexbzz/NOM-DU-REPO) |
 | **Ymmo — Infra sécurisée** | Infrastructure Windows complète pour une entreprise fictive : AD, GPO, DHCP relay, DNS, routage VyOS, VPN, ACL/firewall, IIS, sauvegardes + doc technique | Windows Server · VMware · VyOS | [Code](https://github.com/alexbzz/ymmo-infra-securisee) |
 | **Poulets du Ménial** | Site vitrine pour un éleveur (projet client en stage) : back-office admin, auth, RLS Supabase, modération IA des recettes, carte interactive | Next.js · TypeScript · Tailwind · Supabase · Vercel | [🌐 Live](https://LIEN-DU-SITE) |
 | **Chat LAN chiffré** | Messagerie réseau local : serveur TCP multi-threads, salons, messages privés, historique, chiffrement AES des messages | Java 17 · JavaFX · Sockets | [Code](https://github.com/alexbzz/NOM-DU-REPO) |
+
+---
+
+## 🖥️ Homelab Proxmox
+
+**Conteneurs LXC — services réseau**
+
+| ID | Nom | Rôle |
+|---|---|---|
+| 100 | VPN | Accès distant sécurisé au lab |
+| 101 | AdGuard | DNS filtrant (blocage pubs / trackers / domaines malveillants) |
+| 102 | Uptime Kuma | Monitoring et alertes de disponibilité des services |
+| 103 | Reverse-proxy | Point d'entrée unique vers les services web + HTTPS |
+
+**Machines virtuelles — sécurité & infra**
+
+| ID | Nom | Rôle |
+|---|---|---|
+| 104 | IA | VM d'expérimentation IA |
+| 105 | pfSense | Firewall / routeur, segmentation LAN / DMZ, IDS Suricata |
+| 106 | Administration | Poste d'administration du lab |
+| 107 | web-dmz | Serveur web exposé en DMZ (cible de mes labs d'attaque) |
+| 108 | Wazuh | SIEM / XDR : collecte des logs et détection d'attaques |
+| 109 | WIN-SRV | Windows Server : Active Directory, DNS, DHCP, GPO |
+
+**Stockage :** `local` · `local-lvm` · `hdd2to` (HDD 2 To) — **Réseau :** bridge `localnetwork`
 
 ---
 
@@ -39,15 +66,17 @@ Je construis des labs d'attaque & détection, des infras sécurisées et des app
 ![Wireshark](https://img.shields.io/badge/Wireshark-1679A7?style=for-the-badge&logo=wireshark&logoColor=white)
 ![Suricata](https://img.shields.io/badge/Suricata-EF7B22?style=for-the-badge&logoColor=white)
 ![Wazuh](https://img.shields.io/badge/Wazuh-3595F9?style=for-the-badge&logoColor=white)
-![Elastic](https://img.shields.io/badge/Kibana-005571?style=for-the-badge&logo=kibana&logoColor=white)
+![Kibana](https://img.shields.io/badge/Kibana-005571?style=for-the-badge&logo=kibana&logoColor=white)
 
 **Infra & Réseau**
-![pfSense](https://img.shields.io/badge/pfSense-212121?style=for-the-badge&logo=pfsense&logoColor=white)
 ![Proxmox](https://img.shields.io/badge/Proxmox-E57000?style=for-the-badge&logo=proxmox&logoColor=white)
-![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white)
+![pfSense](https://img.shields.io/badge/pfSense-212121?style=for-the-badge&logo=pfsense&logoColor=white)
+![AdGuard](https://img.shields.io/badge/AdGuard_Home-68BC71?style=for-the-badge&logo=adguard&logoColor=white)
+![Uptime Kuma](https://img.shields.io/badge/Uptime_Kuma-5CDD8B?style=for-the-badge&logo=uptimekuma&logoColor=white)
 ![Windows Server](https://img.shields.io/badge/Windows_Server-0078D6?style=for-the-badge&logo=windows&logoColor=white)
-![Cisco](https://img.shields.io/badge/Cisco-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
+![VMware](https://img.shields.io/badge/VMware-607078?style=for-the-badge&logo=vmware&logoColor=white)
 ![Ubuntu](https://img.shields.io/badge/Ubuntu_Server-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
+![Cisco](https://img.shields.io/badge/Cisco-1BA0D7?style=for-the-badge&logo=cisco&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
 
 **Langages**
@@ -81,7 +110,7 @@ Je construis des labs d'attaque & détection, des infras sécurisées et des app
 ## 🌱 En ce moment
 
 - Monter mon propre réseau Cisco de A à Z
-- Homelab Proxmox (Windows Server, AD, labs d'attaque)
-- Détection & réponse : règles Suricata, Wazuh, SIEM
+- Faire évoluer mon homelab Proxmox (détection Wazuh, durcissement AD, labs d'attaque)
+- Détection & réponse : règles Suricata, corrélation SIEM
 
 > *"Break it, detect it, fix it, repeat."*
